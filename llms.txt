@@ -1,0 +1,12 @@
+# Android MVI Sample
+
+> Minimal Model-View-Intent (MVI) counter in Jetpack Compose: pure reducer, one-shot effects, tests.
+
+- State: app/src/main/java/com/sharmadhiraj/android_mvi_sample/counter/CounterState.kt
+- Intent: counter/CounterIntent.kt (Increment, Decrement, Reset)
+- Reducer (pure): counter/CounterReducer.kt, reduce(state, intent) and effectFor(state, intent)
+- Effect (one-shot, Channel): counter/CounterEffect.kt
+- ViewModel: counter/CounterViewModel.kt (StateFlow state, Channel effects)
+- View: counter/CounterScreen.kt
+- Tests: app/src/test (reducer, view model), app/src/androidTest (Compose UI)
+- Commands: ./gradlew test, ./gradlew installDebug, ./gradlew connectedAndroidTest

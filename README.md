@@ -1,44 +1,57 @@
-# Android MVI Sample Project
+# Android MVI Sample
 
-This project is a simple Android application that demonstrates the implementation of a counter using
-the Model-View-Intent (MVI) architecture pattern.
+The smallest correct Model-View-Intent (MVI) sample for Android: a counter in Jetpack Compose with a
+pure reducer, one-shot effects and tests, and no extra libraries.
 
-## Overview
+<img src="docs/screenshot.png" alt="Counter screen showing a milestone snackbar" width="270">
 
-The MVI pattern divides the app into three main components:
+## How it works
 
-- **Model**: Manages data and business logic.
-- **View**: Displays data to users and captures user input events.
-- **Intent**: Represents user actions within the app.
+```
+ View ──Intent──▶ ViewModel ──reduce(state, intent)──▶ State ──▶ View
+                      └──────────── Effect (one-shot) ──────────▶ View
+```
 
-Data flows unidirectionally from the Model to the View. When a user interacts with the View, it
-generates an Intent, processed by the Model to update the app state, reflecting changes in the View.
-MVI enhances maintainability, testability, and scalability by separating concerns and enforcing a
-clear data flow.
+| Piece | File | Role |
+|---|---|---|
+| State | `CounterState.kt` | One immutable value the screen renders |
+| Intent | `CounterIntent.kt` | Everything the user can do: `Increment`, `Decrement`, `Reset` |
+| Reducer | `CounterReducer.kt` | Pure `reduce(state, intent)`, plus `effectFor` for one-shot effects |
+| Effect | `CounterEffect.kt` | Events that must happen once (a snackbar), not stored in state |
+| ViewModel | `CounterViewModel.kt` | Holds `StateFlow<CounterState>` and a `Channel` of effects |
+| View | `CounterScreen.kt` | Stateless `CounterContent(state, onIntent)` plus the stateful `CounterScreen` |
+
+Data flows one way. The View never changes state: it sends an Intent, the reducer returns the next
+State, and the View renders it. Effects go through a `Channel`, so a snackbar is shown once and not
+again after a rotation.
 
 ## Features
 
-- Increment and decrement functionality for the counter.
-- Implemented using MVI architecture pattern.
+- Increment, decrement and reset.
+- A "Milestone" snackbar every 10 increments, shown as a one-shot effect.
+- `collectAsStateWithLifecycle` for lifecycle-aware collection.
 
-## Getting Started
+## Run and test
 
-1. Clone the repository.
-2. Open the project in Android Studio.
-3. Build and run the project on an emulator or physical device.
+```
+./gradlew installDebug          # run on a device or emulator
+./gradlew test                  # reducer and view model unit tests
+./gradlew connectedAndroidTest  # Compose UI test
+```
 
-## Usage
+Requires JDK 17 or newer. Built with AGP 9, Gradle 9, Kotlin 2.2 and Compose BOM 2025.10.
 
-- Press the "Increment" button to increase the counter value.
-- Press the "Decrement" button to decrease the counter value.
+## Project layout
 
-## Dependencies
+```
+app/src/main/java/com/sharmadhiraj/android_mvi_sample/
+  MainActivity.kt
+  counter/   State, Intent, Effect, Reducer, ViewModel, Screen
+  theme/
+```
 
-- Kotlin
-- AndroidX
-- Material Design Components
-- Jetpack Compose
+Versions live in `gradle/libs.versions.toml`.
 
-## Contributions
+## Contributing
 
-Contributions are welcome! Feel free to submit issues, feature requests, or pull requests.
+Issues and pull requests are welcome. Please keep the sample small: every addition should help explain MVI.
