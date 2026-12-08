@@ -1,4 +1,4 @@
-package com.sharmadhiraj.android_mvi_sample.ui.theme
+package com.sharmadhiraj.android_mvi_sample.theme
 
 import androidx.compose.ui.graphics.Color
 

@@ -13,9 +13,8 @@
         android:theme="@style/Theme.AndroidMVISample"
         tools:targetApi="31">
         <activity
-            android:name=".ui.activities.MainActivity"
+            android:name=".MainActivity"
             android:exported="true"
-            android:label="@string/title_activity_main"
             android:theme="@style/Theme.AndroidMVISample">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
